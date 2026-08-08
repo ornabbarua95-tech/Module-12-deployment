@@ -1,0 +1,19 @@
+apiVersion: apps/v1 
+kind: Deployment 
+metadata: 
+	name: node-express-app 
+spec: 
+	replicas: 2 
+	selector: 
+		matchLabels: 
+			app: node-express-app 
+	template: 
+		metadata: 
+			labels: 
+				app: node-express-app 
+		spec: 
+			containers: 
+			- name: node-express-app 
+			  image: superv07/node-express-app:v1 
+			  ports: 
+			  - containerPort: 5000
